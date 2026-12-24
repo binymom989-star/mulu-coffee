@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulu Coffee — Raw &amp; Roasted Ethiopian Coffee | Ayer Tena, Addis Ababa</title>
+  <meta name="description" content="Mulu Coffee supplies raw and roasted Ethiopian coffee for businesses and individuals in Ayer Tena, Addis Ababa." />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --surface: #FFFFFF;
+      --surface-warm: #F1E6DA;
+      --ink: #23160E;
+      --muted: #655042;
+      --accent: #8A5A32;
+      --accent-dark: #5C391D;
+      --accent-soft: #F1E6DA;
+      --border: #E5D6C7;
+      --radius: 18px;
+    }
+
+    body.theme-raw {
+      --bg: #EEF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #D5EBD9;
+      --ink: #122619;
+      --muted: #3A5E46;
+      --accent: #B83227;
+      --accent-dark: #1B5E34;
+      --accent-soft: #FDEAE8;
+      --border: #B6D8BE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #FAF6F1;
+      border-bottom: 1px solid var(--border);
+    }
+    body.theme-raw header { background: #EEF6F0; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img.logo-img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+    .brand-title { font-weight: 800; font-size: 1.06rem; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.94rem; font-weight: 600; flex-wrap: wrap; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.93rem;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-dark); color: #FFFFFF; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
+    .hero { padding: 52px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; }
+    .badge { display: inline-block; background: var(--surface-warm); color: var(--accent-dark); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; max-width: 60ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-card {
+      background: linear-gradient(155deg, #5C391D 0%, #8A5A32 100%);
+      color: #FFFFFF; border-radius: 24px; padding: 28px;
+    }
+    body.theme-raw .hero-card {
+      background: linear-gradient(155deg, #1B5E34 0%, #B83227 100%);
+    }
+    .hero-card img.logo-img { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 14px; border: 2px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.14); object-fit: cover; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { background: rgba(255,255,255,0.16); border-radius: 12px; padding: 12px; }
+    .stat strong { display: block; font-size: 1.05rem; }
+    .stat span { font-size: 0.8rem; opacity: 0.94; }
+
+    section { padding: 40px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { font-size: 1.65rem; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); }
+
+    .mode-switch { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .mode-btn { flex: 1 1 240px; padding: 16px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+    .mode-btn strong { display: block; font-size: 1.12rem; margin-bottom: 2px; }
+    .mode-btn span { font-size: 0.88rem; color: var(--muted); }
+    .mode-btn[data-tab="raw"].active { border-color: #1B5E34; background: linear-gradient(135deg, #D5EBD9 0%, #FDEAE8 100%); }
+    .mode-btn[data-tab="roasted"].active { border-color: #5C391D; background: #F1E6DA; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: none; }
+    .panel.active { display: block; }
+    .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+    .qty-box { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; }
+    .qty-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .qty-note { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+    .qty-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .qty-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .qty-chip.active { background: var(--accent-dark); color: #FFFFFF; border-color: var(--accent-dark); }
+    .qty-manual-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .qty-manual-row input { width: 170px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; }
+
+    .catalog-grid-1 { display: grid; grid-template-columns: minmax(280px, 520px); gap: 16px; }
+    .catalog-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .pack-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .pack-media { position: relative; aspect-ratio: 4 / 3; background: var(--surface-warm); overflow: hidden; }
+    .pack-media img.bag-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-missing { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 14px; font-size: 0.84rem; color: var(--muted); }
+    .pack-media.is-missing .photo-missing { display: flex; }
+    .pack-logo-badge { position: absolute; top: 10px; left: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 10px; background: rgba(250, 246, 241, 0.95); border: 1px solid var(--border); font-size: 0.75rem; font-weight: 800; color: var(--ink); }
+    .pack-logo-badge img { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
+    .pack-body { padding: 14px; display: grid; gap: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .pill { background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; }
+
+    .roast-video-box { margin-top: 22px; background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .roast-video-preview { width: 100%; max-height: 380px; border-radius: 12px; background: #140d09; display: block; margin-top: 10px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; align-items: start; }
+    .info-list { list-style: none; display: grid; gap: 12px; margin-top: 12px; }
+    .info-list li { background: var(--surface-warm); padding: 12px 14px; border-radius: 12px; font-size: 0.95rem; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    form { display: grid; gap: 12px; }
+    label { font-size: 0.9rem; font-weight: 700; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.95rem; }
+    .status { margin-top: 8px; font-size: 0.92rem; font-weight: 700; color: var(--accent-dark); min-height: 22px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; margin-top: 32px; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .catalog-grid-1, .catalog-grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body class="theme-raw">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img class="logo-img" data-logo="1" src="./logo.svg" alt="Mulu Coffee Logo" />
+        <div>
+          <div class="brand-title">Mulu Coffee</div>
+          <div class="brand-sub">Raw &amp; Roasted Coffee</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact &amp; Quote</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://t.me/yeya00" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-secondary" href="tel:+251942237003">Call Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Ayer Tena, Addis Ababa · B2B &amp; Retail</span>
+          <h1>Traceable Ethiopian coffee built for serious buyers</h1>
+          <p class="lead">
+            <strong>Mulu Coffee</strong> supplies sorted green beans and consistent roasted batches for hotels, cafes, roasters, international buyers, and home kitchens.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Explore Raw &amp; Roasted</a>
+            <a class="btn btn-secondary" href="#contact">Request Volume Quote</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <img class="logo-img" data-logo="1" src="./logo.svg" alt="Mulu Coffee Logo" />
+          <h2>Mulu Coffee</h2>
+          <p>Direct sourcing, in-house roasting, and flexible dispatch.</p>
+          <div class="stats">
+            <div class="stat"><strong>1 kg – ∞</strong><span>Raw per kg</span></div>
+            <div class="stat"><strong>Custom Packs</strong><span>Logo-ready</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Catalog &amp; Packaging</h2>
+          <p>Start with Raw Coffee (1 kg to unlimited) or switch to Roasted Coffee for finished retail &amp; hospitality packs.</p>
+        </div>
+
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" type="button" data-tab="raw" role="tab" aria-selected="true">
+            <strong>Raw Coffee</strong>
+            <span>1 kg to unlimited (∞) + manual kg entry</span>
+          </button>
+          <button class="mode-btn" type="button" data-tab="roasted" role="tab" aria-selected="false">
+            <strong>Roasted Coffee</strong>
+            <span>Retail &amp; hospitality packs + manual kg entry</span>
+          </button>
+        </div>
+
+        <div class="panel active" id="panel-raw" role="tabpanel">
+          <div class="panel-top">
+            <div>
+              <h3>Raw Coffee (Green Beans)</h3>
+              <p>Lot-inspected green coffee priced per volume tier on request. Order from 1 kg up to unlimited kilos.</p>
+            </div>
+            <a class="btn btn-primary" href="#contact" onclick="syncOrderFromPanel('raw')">Request Raw Quote</a>
+          </div>
+
+          <div class="qty-box">
+            <div class="qty-head">
+              <strong>Raw Weight (1 kg – ∞)</strong>
+              <span class="qty-note" id="rawQtySummary">Selected: 1 kg</span>
+            </div>
+            <div class="qty-presets" id="rawPresets">
+              <button type="button" class="qty-chip active" data-kg="1">1 kg</button>
+              <button type="button" class="qty-chip" data-kg="5">5 kg</button>
+              <button type="button" class="qty-chip" data-kg="10">10 kg</button>
+              <button type="button" class="qty-chip" data-kg="25">25 kg</button>
+              <button type="button" class="qty-chip" data-kg="50">50 kg</button>
+              <button type="button" class="qty-chip" data-kg="100">100 kg</button>
+              <button type="button" class="qty-chip" data-kg="unlimited">Unlimited (∞)</button>
+            </div>
+            <div class="qty-manual-row">
+              <label for="rawManualKg">Manual kg:</label>
+              <input id="rawManualKg" type="number" min="1" step="any" placeholder="Type any kg" />
+            </div>
+          </div>
+
+          <div class="catalog-grid-1" id="rawCatalog"></div>
+        </div>
+
+        <div class="panel" id="panel-roasted" role="tabpanel">
+          <div class="panel-top">
+            <div>
+              <h3>Roasted Coffee</h3>
+              <p>Small- and bulk-batch roasted coffee in logo-ready pouches, with volume quotes for institutional accounts.</p>
+            </div>
+            <a class="btn btn-primary" href="#contact" onclick="syncOrderFromPanel('roasted')">Request Roasted Quote</a>
+          </div>
+
+          <div class="qty-box">
+            <div class="qty-head">
+              <strong>Roasted Weight</strong>
+              <span class="qty-note" id="roastedQtySummary">Selected: 1 kg</span>
+            </div>
+            <div class="qty-presets" id="roastedPresets">
+              <button type="button" class="qty-chip" data-label="250g">250g</button>
+              <button type="button" class="qty-chip" data-label="500g">500g</button>
+              <button type="button" class="qty-chip active" data-label="1 kg">1 kg</button>
+              <button type="button" class="qty-chip" data-label="5 kg">5 kg</button>
+              <button type="button" class="qty-chip" data-label="Custom kg">Custom kg</button>
+            </div>
+            <div class="qty-manual-row">
+              <label for="roastedManualKg">Manual kg:</label>
+              <input id="roastedManualKg" type="number" min="0.25" step="any" placeholder="Type any kg" />
+            </div>
+          </div>
+
+          <div class="catalog-grid-2" id="roastedCatalog"></div>
+
+          <div class="roast-video-box">
+            <h4>Roasting Process Video</h4>
+            <p>Select a roasting video to preview it here (or place <code>assets/roasting.mp4</code> in your deploy folder).</p>
+            <input id="roastingVideoInput" type="file" accept="video/*" />
+            <video id="roastingVideoPlayer" class="roast-video-preview" src="./assets/roasting.mp4" controls preload="metadata" playsinline></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About Us</h2>
+          <p>Mulu Coffee is an owner-operated supplier based in Ayer Tena, Addis Ababa, serving buyers who value consistency.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Direct origin control</h3><p>Lots checked before dispatch for moisture and cleanliness.</p></div>
+          <div class="card"><h3>In-house roasting</h3><p>Profiles tuned for espresso, filter, and traditional service.</p></div>
+          <div class="card"><h3>Commercial &amp; retail ready</h3><p>From 1 kg home bags to standing hotel and export schedules.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="card">
+          <h2>Direct desk</h2>
+          <ul class="info-list">
+            <li><strong>Telegram:</strong> <a href="https://t.me/yeya00" target="_blank" rel="noopener">Open Telegram</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+251942237003">0942237003</a></li>
+            <li><strong>Email:</strong> <a href="mailto:mulucoffee.b2b@gmail.com">mulucoffee.b2b@gmail.com</a></li>
+            <li><strong>Location:</strong> Ayer Tena, Addis Ababa</li>
+          </ul>
+          <div class="social-row">
+            <a class="btn btn-primary" href="https://t.me/yeya00" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-secondary" href="mailto:mulucoffee.b2b@gmail.com">Email Desk</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Quote &amp; sample request</h2>
+          <form id="orderForm">
+            <div>
+              <label for="buyerType">Buyer category</label>
+              <select id="buyerType" name="buyerType">
+                <option value="Hotel / Cafe / Restaurant">Hotel / Cafe / Restaurant</option>
+                <option value="Roaster / Export / Wholesale">Roaster / Export / Wholesale</option>
+                <option value="Institution / Office">Institution / Office</option>
+                <option value="Individual Customer">Individual Customer</option>
+              </select>
+            </div>
+            <div>
+              <label for="coffeeType">Coffee type</label>
+              <select id="coffeeType" name="coffeeType">
+                <option value="Raw Coffee">Raw Coffee</option>
+                <option value="Roasted Coffee">Roasted Coffee</option>
+              </select>
+            </div>
+            <div>
+              <label for="orgName">Name or organization</label>
+              <input id="orgName" name="orgName" type="text" required placeholder="Your name or company" />
+            </div>
+            <div>
+              <label for="phone">Phone or Telegram</label>
+              <input id="phone" name="phone" type="text" required placeholder="09... or handle" />
+            </div>
+            <div>
+              <label for="notes">Volume, packaging &amp; destination</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="e.g. 50 kg raw, or branded valve pouches"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Request via Email</button>
+            <div class="status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img class="logo-img" data-logo="1" src="./logo.svg" alt="Mulu Coffee Logo" style="width:32px;height:32px;border-radius:8px;" />
+        <span><strong>Mulu Coffee</strong> · Ayer Tena, Addis Ababa</span>
+      </div>
+      <div>0942237003 · mulucoffee.b2b@gmail.com</div>
+    </div>
+  </footer>
+
+  <script>
+    try {
+      const CATALOG = {
+        raw: [
+          {
+            photo: './photos/raw-clear-pouch.jpg',
+            title: 'Clear Zip Pouch',
+            specs: ['1 kg – ∞', 'Quote on Request'],
+            note: 'Clear zip bag for raw coffee inspection and sample dispatch.'
+          }
+        ],
+        roasted: [
+          {
+            photo: './photos/roasted-valve-pack.jpg',
+            title: 'Valve Pouches (White / Green / Black)',
+            specs: ['250g / 500g / 1000g', 'Custom Branded'],
+            note: 'Degassing valve and tear-notch pouches built for hospitality & retail.'
+          },
+          {
+            photo: './photos/roasted-window-pack.jpg',
+            title: 'Window Stand-Up Pouches',
+            specs: ['150g – 1500g', 'Shelf Display'],
+            note: 'Showcases roast color with Mulu Coffee branding placement.'
+          }
+        ]
+      };
+
+      function renderCatalog(tab) {
+        const el = document.getElementById(tab === 'raw' ? 'rawCatalog' : 'roastedCatalog');
+        if (!el) return;
+        el.innerHTML = CATALOG[tab].map((item) => `
+          <article class="pack-card">
+            <div class="pack-media">
+              <img class="bag-photo" src="${item.photo}" alt="${item.title}" />
+              <div class="photo-missing">Add <code>${item.photo.replace('./', '')}</code> to display photo</div>
+              <span class="pack-logo-badge"><img data-logo="1" src="./logo.svg" alt="" /> Mulu Coffee</span>
+            </div>
+            <div class="pack-body">
+              <h4>${item.title}</h4>
+              <p style="color:var(--muted);font-size:0.9rem;">${item.note}</p>
+              <div class="pill-row">${item.specs.map((s) => `<span class="pill">${s}</span>`).join('')}</div>
+            </div>
+          </article>
+        `).join('');
+        el.querySelectorAll('img.bag-photo').forEach((img) => {
+          img.addEventListener('error', () => {
+            img.closest('.pack-media')?.classList.add('is-missing');
+          }, { once: true });
+        });
+      }
+      renderCatalog('raw');
+      renderCatalog('roasted');
+
+      document.querySelectorAll('img[data-logo="1"]').forEach((img) => {
+        img.addEventListener('error', () => {
+          if (!img.dataset.triedPng) {
+            img.dataset.triedPng = '1';
+            img.src = './logo.png';
+          }
+        });
+      });
+
+      const roastingInput = document.getElementById('roastingVideoInput');
+      const roastingPlayer = document.getElementById('roastingVideoPlayer');
+      let activeVideoUrl = '';
+      if (roastingInput && roastingPlayer) {
+        roastingInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (activeVideoUrl) URL.revokeObjectURL(activeVideoUrl);
+          activeVideoUrl = URL.createObjectURL(file);
+          roastingPlayer.src = activeVideoUrl;
+          roastingPlayer.load();
+        });
+      }
+
+      const buttons = document.querySelectorAll('.mode-btn');
+      const panels = { raw: document.getElementById('panel-raw'), roasted: document.getElementById('panel-roasted') };
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.body.classList.toggle('theme-raw', tab === 'raw');
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          Object.entries(panels).forEach(([key, panel]) => panel?.classList.toggle('active', key === tab));
+        });
+      });
+
+      const qtyState = { raw: '1 kg', roasted: '1 kg' };
+      const rawPresets = document.getElementById('rawPresets');
+      const rawManualInput = document.getElementById('rawManualKg');
+      const roastedPresets = document.getElementById('roastedPresets');
+      const roastedManualInput = document.getElementById('roastedManualKg');
+
+      function getRawQuantityText() {
+        const m = rawManualInput?.value.trim();
+        if (m && Number(m) > 0) return `${m} kg (manual)`;
+        return qtyState.raw === 'unlimited' ? 'Unlimited (∞) kg' : `${qtyState.raw} kg`;
+      }
+      function getRoastedQuantityText() {
+        const m = roastedManualInput?.value.trim();
+        if (m && Number(m) > 0) return `${m} kg (manual)`;
+        return qtyState.roasted;
+      }
+      function refreshQtySummaries() {
+        const r = document.getElementById('rawQtySummary');
+        const o = document.getElementById('roastedQtySummary');
+        if (r) r.textContent = `Selected: ${getRawQuantityText()}`;
+        if (o) o.textContent = `Selected: ${getRoastedQuantityText()}`;
+      }
+
+      rawPresets?.querySelectorAll('.qty-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          rawPresets.querySelectorAll('.qty-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          qtyState.raw = chip.dataset.kg;
+          if (rawManualInput) rawManualInput.value = '';
+          refreshQtySummaries();
+        });
+      });
+      rawManualInput?.addEventListener('input', () => {
+        if (rawManualInput.value.trim()) rawPresets?.querySelectorAll('.qty-chip').forEach((c) => c.classList.remove('active'));
+        refreshQtySummaries();
+      });
+
+      roastedPresets?.querySelectorAll('.qty-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          roastedPresets.querySelectorAll('.qty-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          qtyState.roasted = chip.dataset.label;
+          if (chip.dataset.label === 'Custom kg') roastedManualInput?.focus();
+          else if (roastedManualInput) roastedManualInput.value = '';
+          refreshQtySummaries();
+        });
+      });
+      roastedManualInput?.addEventListener('input', () => {
+        if (roastedManualInput.value.trim()) roastedPresets?.querySelectorAll('.qty-chip').forEach((c) => c.classList.remove('active'));
+        refreshQtySummaries();
+      });
+
+      window.syncOrderFromPanel = function(tab) {
+        const isRaw = tab === 'raw';
+        const ct = document.getElementById('coffeeType');
+        if (ct) ct.value = isRaw ? 'Raw Coffee' : 'Roasted Coffee';
+        const qtyText = isRaw ? getRawQuantityText() : getRoastedQuantityText();
+        const notesEl = document.getElementById('notes');
+        if (!notesEl) return;
+        const prefix = `Quantity: ${qtyText}`;
+        if (!notesEl.value.trim()) notesEl.value = prefix;
+        else if (!notesEl.value.startsWith('Quantity:')) notesEl.value = `${prefix} | ${notesEl.value.trim()}`;
+      };
+
+      const form = document.getElementById('orderForm');
+      const statusEl = document.getElementById('formStatus');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const buyerType = document.getElementById('buyerType')?.value || '';
+        const coffeeType = document.getElementById('coffeeType')?.value || '';
+        const org = document.getElementById('orgName')?.value.trim() || '';
+        const phone = document.getElementById('phone')?.value.trim() || '';
+        const notes = document.getElementById('notes')?.value.trim() || '';
+        const activeQty = coffeeType === 'Raw Coffee' ? getRawQuantityText() : getRoastedQuantityText();
+        const subject = encodeURIComponent(`Mulu Coffee Quote (${coffeeType}) - ${org}`);
+        const body = encodeURIComponent(
+          `Buyer: ${buyerType}\nType: ${coffeeType}\nQuantity: ${activeQty}\nOrganization: ${org}\nContact: ${phone}\nNotes: ${notes || 'None'}`
+        );
+        if (statusEl) statusEl.textContent = 'Opening your email client...';
+        window.location.href = `mailto:mulucoffee.b2b@gmail.com?subject=${subject}&body=${body}`;
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
